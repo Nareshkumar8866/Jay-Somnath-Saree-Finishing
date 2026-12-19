@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="gu" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>જય સોમનાથ સાડી ઇન્ટરલૉકિંગ અને ફોલ — Jay Somnath Saree Finishing</title>
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Noto Sans Gujarati, Playfair Display & Bebas Neue -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Noto+Sans+Gujarati:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,500;1,600&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            crimson: '#7A1424',
+            crimsonDark: '#4D0A15',
+            gold: '#D4AF37',
+            goldLight: '#F3DC93',
+            ivory: '#FAF6EE',
+            ivoryDark: '#F0E8D8',
+            teak: '#231410',
+          },
+          fontFamily: {
+            gu: ['"Noto Sans Gujarati"', 'system-ui', 'sans-serif'],
+            serif: ['"Playfair Display"', '"Noto Sans Gujarati"', 'Georgia', 'serif'],
+            poster: ['"Bebas Neue"', '"Noto Sans Gujarati"', 'Impact', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Noto Sans Gujarati', system-ui, sans-serif;
+      background-color: #FAF6EE;
+      color: #231410;
+      overflow-x: hidden;
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* ==========================================
+       1. 3D PARTING SILK CURTAIN REVEAL
+       ========================================== */
+    .curtain-stage {
+      position: fixed;
+      inset: 0;
+      z-index: 95;
+      perspective: 1600px;
+      pointer-events: auto;
+      display: flex;
+      overflow: hidden;
+      transition: opacity 0.6s ease 0.8s, visibility 0.6s ease 0.8s;
+    }
+    .curtain-stage.opened {
+      pointer-events: none;
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    .curtain-panel {
+      position: relative;
+      width: 50.5%;
+      height: 100%;
+      background:
+        repeating-linear-gradient(
+          90deg,
+          #580A16 0px,
+          #8B1728 28px,
+          #3E060F 56px,
+          #9B1B2F 84px,
+          #620C1A 112px
+        );
+      box-shadow: inset 0 0 80px rgba(0, 0, 0, 0.55);
+      transition: transform 1.45s cubic-bezier(0.77, 0, 0.175, 1);
+      transform-style: preserve-3d;
+    }
+    .curtain-left {
+      transform-origin: left center;
+      border-right: 12px solid #D4AF37;
+      box-shadow: inset -18px 0 40px rgba(0, 0, 0, 0.5), 10px 0 30px rgba(0, 0, 0, 0.5);
+    }
+    .curtain-right {
+      transform-origin: right center;
+      border-left: 12px solid #D4AF37;
+      box-shadow: inset 18px 0 40px rgba(0, 0, 0, 0.5), -10px 0 30px rgba(0, 0, 0, 0.5);
+    }
+    .curtain-stage.opened .curtain-left {
+      transform: translateX(-102%) rotateY(-28deg) skewY(2deg);
+    }
+    .curtain-stage.opened .curtain-right {
+      transform: translateX(102%) rotateY(28deg) skewY(-2deg);
+    }
+
+    .curtain-zari-dots {
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(212, 175, 55, 0.45) 1.5px, transparent 1.5px);
+      background-size: 42px 42px;
+      pointer-events: none;
+    }
+    .curtain-zari-bottom {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 48px;
+      background: repeating-linear-gradient(45deg, #D4AF37 0px, #D4AF37 8px, #8A6611 8px, #8A6611 16px);
+      border-top: 4px solid #F6E2A1;
+      border-bottom: 4px solid #593E06;
+    }
+    .curtain-valance-top {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: 64px;
+      background: linear-gradient(180deg, #3D0610 0%, #7A1424 72%, #D4AF37 100%);
+      border-bottom: 4px solid #F3DC93;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.5);
+      z-index: 97;
+      transition: transform 0.9s cubic-bezier(0.77, 0, 0.175, 1);
+    }
+    .curtain-stage.opened .curtain-valance-top {
+      transform: translateY(-100%);
+    }
+    .curtain-center-cta {
+      position: fixed;
+      inset: 0;
+      z-index: 98;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 1.5rem;
+      transition: opacity 0.45s ease, transform 0.6s ease;
+    }
+    .curtain-stage.opened .curtain-center-cta {
+      opacity: 0;
+      transform: scale(1.08);
+      pointer-events: none;
+    }
+
+    /* ==========================================
+       2. MARQUEE TICKER
+       ========================================== */
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marqueeScroll 30s linear infinite;
+    }
+    .marquee-track:hover { animation-play-state: paused; }
+
+    /* ==========================================
+       3. 3D PERSPECTIVE TILT & ARCH CARDS
+       ========================================== */
+    .perspective-scene { perspective: 1200px; }
+    .tilt-card {
+      transform-style: preserve-3d;
+      transition: transform 0.25s ease-out, box-shadow 0.35s ease;
+      will-change: transform;
+    }
+    .tilt-card-inner { transform: translateZ(24px); }
+    .arch-card {
+      border-radius: 999px 999px 20px 20px;
+      overflow: hidden;
+    }
+
+    /* Scroll Reveal */
+    .reveal-on-scroll {
+      opacity: 0;
+      transform: translateY(32px) rotateX(6deg);
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-origin: center bottom;
+    }
+    .reveal-on-scroll.is-visible {
+      opacity: 1;
+      transform: translateY(0) rotateX(0deg);
+    }
+
+    /* ==========================================
+       4. 3D VIRTUAL SAREE FINISHING RACK
+       ========================================== */
+    .rack-stage { perspective: 1400px; }
+    .rack-item {
+      transition: all 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-origin: top center;
+      transform-style: preserve-3d;
+      cursor: pointer;
+    }
+    .rack-container.has-active .rack-item:not(.active-rack) {
+      filter: blur(4px) opacity(0.36);
+      transform: translateZ(-70px) scale(0.9);
+    }
+    .rack-item.active-rack {
+      transform: translateZ(90px) scale(1.15) translateY(12px);
+      z-index: 30;
+      filter: none;
+    }
+    .rack-item.active-rack .rack-fabric {
+      box-shadow: 0 30px 58px rgba(0, 0, 0, 0.34);
+    }
+    .weave-pleats {
+      background-image: repeating-linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0.08) 0px,
+        rgba(255, 255, 255, 0.08) 7px,
+        rgba(0, 0, 0, 0.16) 7px,
+        rgba(0, 0, 0, 0.16) 14px
+      );
+    }
+    .zari-hem {
+      border-bottom: 14px solid #D4AF37;
+      box-shadow: inset 0 -4px 0 #7A1424, inset 0 -18px 0 rgba(212, 175, 55, 0.45);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-crimson selection:text-ivory">
+
+  <!-- ==========================================
+       1. 3D PARTING SILK CURTAIN REVEAL
+       ========================================== -->
+  <div id="curtainStage" class="curtain-stage" aria-label="3D Silk Curtain Reveal">
+    <div class="curtain-valance-top"></div>
+    <div class="curtain-panel curtain-left">
+      <div class="curtain-zari-dots"></div>
+      <div class="curtain-zari-bottom"></div>
+    </div>
+    <div class="curtain-panel curtain-right">
+      <div class="curtain-zari-dots"></div>
+      <div class="curtain-zari-bottom"></div>
+    </div>
+
+    <div class="curtain-center-cta">
+      <div class="inline-block border border-gold/75 bg-crimsonDark/80 backdrop-blur-md px-5 py-1.5 rounded-full text-goldLight text-xs tracking-[0.2em] uppercase font-semibold mb-4 shadow-lg">
+        પ્રીમિયમ સાડી ફિનિશિંગ બુટીક
+      </div>
+      <h1 class="font-gu text-3xl sm:text-5xl lg:text-6xl font-extrabold text-goldLight drop-shadow-[0_10px_28px_rgba(0,0,0,0.7)] leading-tight max-w-3xl">
+        જય સોમનાથ સાડી<br />ઇન્ટરલૉકિંગ અને ફોલ
+      </h1>
+      <p class="mt-3 text-ivory/90 text-sm sm:text-base max-w-lg font-medium drop-shadow">
+        સચોટ ફોલ, મજબૂત ઇન્ટરલૉકિંગ, પીકો અને રોલ પોલિશની વિશ્વસનીય સેવા.
+      </p>
+      <button
+        id="openCurtainBtn"
+        class="mt-8 px-9 py-3.5 rounded-full bg-gradient-to-r from-gold via-goldLight to-gold text-crimsonDark font-bold text-sm sm:text-base shadow-[0_14px_34px_rgba(212,175,55,0.45)] hover:scale-105 active:scale-95 transition-transform cursor-pointer"
+      >
+        પડદો ખોલો અને જુઓ ✨
+      </button>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       2. STICKY PILL NAVBAR
+       ========================================== -->
+  <header class="sticky top-0 z-50 bg-ivory/92 backdrop-blur-md border-b border-crimson/15">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-3">
+      <a href="#home" class="flex flex-col leading-tight group">
+        <span class="font-gu text-lg sm:text-xl font-extrabold text-crimson group-hover:text-crimsonDark transition-colors">
+          જય સોમનાથ સાડી
+        </span>
+        <span class="text-[10px] tracking-[0.16em] uppercase text-crimson/75 font-semibold">
+          ઇન્ટરલૉકિંગ અને ફોલ
+        </span>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-1 bg-white/90 border border-crimson/10 p-1.5 rounded-full shadow-sm">
+        <a href="#home" class="nav-pill px-4 py-1.5 rounded-full text-xs font-bold transition-all bg-crimson text-white shadow-sm">હોમ</a>
+        <a href="#services" class="nav-pill px-4 py-1.5 rounded-full text-xs font-bold transition-all text-stone-700 hover:text-crimson hover:bg-ivory">અમારી સેવાઓ</a>
+        <a href="#estimator" class="nav-pill px-4 py-1.5 rounded-full text-xs font-bold transition-all text-stone-700 hover:text-crimson hover:bg-ivory">રેટ લિસ્ટ & બુકિંગ</a>
+        <a href="#gallery" class="nav-pill px-4 py-1.5 rounded-full text-xs font-bold transition-all text-stone-700 hover:text-crimson hover:bg-ivory">કામની ઝલક</a>
+        <a href="#rack" class="nav-pill px-4 py-1.5 rounded-full text-xs font-bold transition-all text-stone-700 hover:text-crimson hover:bg-ivory">ફિનિશિંગ રેક</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <button
+          id="replayCurtainBtn"
+          class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-crimson/25 bg-white text-crimson text-xs font-bold hover:bg-crimson hover:text-white transition-all cursor-pointer"
+        >
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+          </svg>
+          પડદો ફરી જુઓ
+        </button>
+
+        <a
+          href="tel:8866851613"
+          class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-crimson text-white hover:bg-crimsonDark transition-all shadow-sm text-xs font-bold"
+        >
+          <span>📞</span>
+          <span class="hidden sm:inline">8866851613</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==========================================
+         3. HERO SECTION (3D MOUSE PARALLAX)
+         ========================================== -->
+    <section id="home" class="relative min-h-[82vh] bg-teak overflow-hidden flex items-center perspective-scene">
+      <div id="heroBgLayer" class="absolute -inset-8 transition-transform duration-200 ease-out">
+        <img
+          src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=1800&q=85"
+          onerror="this.style.display='none';"
+          alt="Silk Saree Finishing"
+          class="w-full h-full object-cover object-center opacity-30"
+        />
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_72%_40%,rgba(212,175,55,0.28),transparent_48%),linear-gradient(110deg,#1A0E0B_18%,rgba(54,16,20,0.88)_58%,#1A0E0B_100%)]"></div>
+      </div>
+
+      <div class="relative z-10 max-w-7xl mx-auto w-full px-5 sm:px-8 py-14 sm:py-20 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-6 text-ivory">
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-gold/50 bg-white/5 text-goldLight text-xs font-semibold mb-5">
+            <span class="w-2 h-2 rounded-full bg-gold animate-pulse"></span>
+            પ્રોફેશનલ સાડી ફિનિશિંગ &nbsp;•&nbsp; સેમ-ડે ડિલિવરી ઉપલબ્ધ
+          </div>
+          <h2 class="font-gu text-3xl sm:text-5xl lg:text-[54px] font-extrabold leading-[1.18] tracking-tight">
+            જય સોમનાથ સાડી<br />
+            <span class="text-goldLight">ઇન્ટરલૉકિંગ અને ફોલ</span>
+          </h2>
+          <p class="mt-4 text-ivory/85 text-sm sm:text-base max-w-xl leading-relaxed">
+            તમારી મોંઘી બનારસી, કાંજીવરમ, પટોળા કે ડિઝાઇનર સાડીઓને અમારી પાસેથી સુંદર કોટન ફોલ, મજબૂત ઇન્ટરલૉકિંગ, પીકો, ટાસેલ્સ અને રોલ પોલિશનું પ્રીમિયમ ફિનિશિંગ કરાવો.
+          </p>
+          <div class="mt-8 flex flex-wrap items-center gap-3.5">
+            <a
+              href="https://wa.me/918866851613?text=%E0%AA%A8%E0%AA%AE%E0%AA%B8%E0%AB%8D%E0%AA%A4%E0%AB%87%2C%20%E0%AA%AE%E0%AA%BE%E0%AA%B0%E0%AB%87%20%E0%AA%B8%E0%AA%BE%E0%AA%A1%E0%AB%80%20%E0%AA%AB%E0%AB%8B%E0%AA%B2%20%E0%AA%85%E0%AA%A8%E0%AB%87%20%E0%AA%87%E0%AA%A8%E0%AB%8D%E0%AA%9F%E0%AA%B0%E0%AA%B2%E0%AB%8B%E0%AA%95%E0%AA%BF%E0%AA%82%E0%AA%97%20%E0%AA%AE%E0%AA%BE%E0%AA%9F%E0%AB%87%20%E0%AA%93%E0%AA%B0%E0%AB%8D%E0%AA%A1%E0%AA%B0%20%E0%AA%AC%E0%AB%81%E0%AA%95%20%E0%AA%95%E0%AA%B0%E0%AA%B5%E0%AB%8B%20%E0%AA%9B%E0%AB%87."
+              target="_blank"
+              rel="noopener"
+              class="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-[#25D366] hover:bg-[#1FB858] text-white font-bold text-sm shadow-lg transition-transform hover:scale-105"
+            >
+              <span>💬</span> WhatsApp પર બુક કરો
+            </a>
+            <a
+              href="tel:8866851613"
+              class="inline-flex items-center gap-2 px-6 py-3.5 rounded-full border border-gold/65 bg-crimson/70 hover:bg-crimson text-goldLight font-bold text-sm shadow-lg transition-transform hover:scale-105"
+            >
+              <span>📞</span> કોલ કરો: 8866851613
+            </a>
+          </div>
+        </div>
+
+        <div id="heroCardsLayer" class="lg:col-span-6 grid grid-cols-2 gap-4 sm:gap-6 items-end transition-transform duration-200 ease-out">
+          <div class="tilt-card arch-card border-2 border-gold/55 shadow-2xl bg-crimsonDark h-[300px] sm:h-[400px] relative">
+            <img
+              src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=800&q=85"
+              onerror="this.style.display='none'; this.parentElement.style.background='linear-gradient(160deg,#7A1424,#36050D)';"
+              alt="બ્રાઇડલ સાડી ફોલ ફિનિશિંગ"
+              class="w-full h-full object-cover object-top"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
+            <div class="absolute bottom-5 left-5 right-5 text-ivory tilt-card-inner">
+              <p class="text-[11px] text-goldLight font-semibold">સ્પેશિયલ ફિનિશિંગ</p>
+              <p class="font-gu text-lg font-bold">કોટન ફોલ અને પીકો</p>
+            </div>
+          </div>
+          <div class="tilt-card arch-card border-2 border-gold/55 shadow-2xl bg-[#0D4A3F] h-[250px] sm:h-[330px] relative mb-5">
+            <img
+              src="https://images.unsplash.com/photo-1583391733956-6c78276477e2?auto=format&fit=crop&w=800&q=85"
+              onerror="this.style.display='none'; this.parentElement.style.background='linear-gradient(160deg,#0E5A52,#062B27)';"
+              alt="સિલ્ક સાડી ઇન્ટરલૉકિંગ"
+              class="w-full h-full object-cover object-top"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
+            <div class="absolute bottom-5 left-5 right-5 text-ivory tilt-card-inner">
+              <p class="text-[11px] text-goldLight font-semibold">પ્યોર સિલ્ક કેર</p>
+              <p class="font-gu text-lg font-bold">સાડી ઇન્ટરલૉકિંગ</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Infinite Marquee Ticker -->
+    <div class="bg-crimson border-y border-gold/45 py-3.5 overflow-hidden select-none">
+      <div class="marquee-track text-goldLight text-sm sm:text-base tracking-wide font-bold">
+        <span class="px-6">કોટન ફોલ &nbsp;•&nbsp; સાડી ઇન્ટરલૉકિંગ &nbsp;•&nbsp; પીકો &nbsp;•&nbsp; બનારસી ફિનિશિંગ &nbsp;•&nbsp; ટાસેલ્સ / ઝૂમકા &nbsp;•&nbsp; રોલ પોલિશ &nbsp;•&nbsp; બ્રાઇડલ ઓર્ડર &nbsp;•&nbsp;</span>
+        <span class="px-6">કોટન ફોલ &nbsp;•&nbsp; સાડી ઇન્ટરલૉકિંગ &nbsp;•&nbsp; પીકો &nbsp;•&nbsp; બનારસી ફિનિશિંગ &nbsp;•&nbsp; ટાસેલ્સ / ઝૂમકા &nbsp;•&nbsp; રોલ પોલિશ &nbsp;•&nbsp; બ્રાઇડલ ઓર્ડર &nbsp;•&nbsp;</span>
+        <span class="px-6">કોટન ફોલ &nbsp;•&nbsp; સાડી ઇન્ટરલૉકિંગ &nbsp;•&nbsp; પીકો &nbsp;•&nbsp; બનારસી ફિનિશિંગ &nbsp;•&nbsp; ટાસેલ્સ / ઝૂમકા &nbsp;•&nbsp; રોલ પોલિશ &nbsp;•&nbsp; બ્રાઇડલ ઓર્ડર &nbsp;•&nbsp;</span>
+        <span class="px-6">કોટન ફોલ &nbsp;•&nbsp; સાડી ઇન્ટરલૉકિંગ &nbsp;•&nbsp; પીકો &nbsp;•&nbsp; બનારસી ફિનિશિંગ &nbsp;•&nbsp; ટાસેલ્સ / ઝૂમકા &nbsp;•&nbsp; રોલ પોલિશ &nbsp;•&nbsp; બ્રાઇડલ ઓર્ડર &nbsp;•&nbsp;</span>
+      </div>
+    </div>
+
+    <!-- ==========================================
+         4. અમારી સેવાઓ (6 3D TILT ARCHED CARDS)
+         ========================================== -->
+    <section id="services" class="py-16 sm:py-24 px-5 sm:px-8 max-w-7xl mx-auto reveal-on-scroll">
+      <div class="text-center max-w-2xl mx-auto mb-12 sm:mb-16">
+        <p class="text-xs uppercase tracking-[0.22em] font-bold text-crimson/80 mb-2">
+          Quality Saree Finishing Services
+        </p>
+        <h2 class="font-gu text-3xl sm:text-5xl font-extrabold text-teak">
+          અમારી <span class="text-crimson">સેવાઓ</span>
+        </h2>
+        <p class="mt-3 text-stone-600 text-sm sm:text-base">
+          દરેક સાડી માટે શ્રેષ્ઠ ફિનિશિંગ અને ઝીણવટભરી કારીગરી. કાર્ડ પર ક્લિક કરીને વિગત જુઓ.
+        </p>
+      </div>
+
+      <div id="servicesGrid" class="perspective-scene grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 sm:gap-5"></div>
+    </section>
+
+    <!-- ==========================================
+         5. રેટ લિસ્ટ અને બુકિંગ (INTERACTIVE ESTIMATOR)
+         ========================================== -->
+    <section id="estimator" class="py-16 sm:py-24 bg-white border-y border-crimson/10 px-5 sm:px-8 reveal-on-scroll">
+      <div class="max-w-6xl mx-auto">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <p class="text-xs uppercase tracking-[0.22em] font-bold text-crimson/80 mb-2">
+            Instant Price Estimator & Booking
+          </p>
+          <h2 class="font-gu text-3xl sm:text-5xl font-extrabold text-teak">
+            રેટ લિસ્ટ અને <span class="text-crimson">બુકિંગ</span>
+          </h2>
+          <p class="mt-2 text-stone-600 text-sm sm:text-base">
+            તમારી સાડીનો પ્રકાર અને જરૂરી સેવાઓ પસંદ કરો, અંદાજિત ખર્ચ જુઓ અને સીધું WhatsApp પર બુક કરો.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <!-- Left Selection Panel -->
+          <div class="lg:col-span-7 bg-ivory rounded-3xl p-6 sm:p-8 border border-crimson/15 shadow-sm">
+            <div class="mb-6">
+              <label class="block text-sm font-bold text-teak mb-3">1. સાડીનો પ્રકાર પસંદ કરો:</label>
+              <div id="sareeTypeGroup" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5"></div>
+            </div>
+
+            <div class="mb-6">
+              <label class="block text-sm font-bold text-teak mb-3">2. સેવાઓ પસંદ કરો (એક કે વધુ):</label>
+              <div id="serviceCheckGroup" class="space-y-2.5"></div>
+            </div>
+
+            <div>
+              <label for="sareeQty" class="block text-sm font-bold text-teak mb-2">3. સાડીની સંખ્યા:</label>
+              <div class="inline-flex items-center gap-3 bg-white border border-crimson/20 rounded-full p-1.5">
+                <button type="button" id="qtyMinus" class="w-8 h-8 rounded-full bg-ivory hover:bg-crimson hover:text-white font-bold text-sm transition-colors cursor-pointer">-</button>
+                <span id="qtyDisplay" class="w-8 text-center font-bold text-base">1</span>
+                <button type="button" id="qtyPlus" class="w-8 h-8 rounded-full bg-ivory hover:bg-crimson hover:text-white font-bold text-sm transition-colors cursor-pointer">+</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Summary & WhatsApp Checkout -->
+          <div class="lg:col-span-5 bg-teak text-ivory rounded-3xl p-6 sm:p-8 border border-gold/40 shadow-2xl">
+            <div class="flex items-center justify-between border-b border-gold/25 pb-4 mb-5">
+              <h3 class="font-gu text-xl font-bold text-goldLight">તમારો અંદાજિત ઓર્ડર</h3>
+              <span class="px-3 py-1 rounded-full bg-gold/20 text-goldLight text-[11px] font-bold">Live Rate</span>
+            </div>
+
+            <div class="space-y-3 text-sm">
+              <div class="flex justify-between">
+                <span class="text-ivory/70">સાડીનો પ્રકાર:</span>
+                <span id="sumSareeType" class="font-bold text-ivory">કોટન / ડેઇલી વેર</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-ivory/70">પસંદ કરેલ સેવાઓ:</span>
+                <span id="sumServicesCount" class="font-bold text-ivory">1 સેવા</span>
+              </div>
+              <div id="sumServicesList" class="text-xs text-goldLight/90 bg-white/5 rounded-xl p-3 space-y-1.5"></div>
+              <div class="flex justify-between pt-2">
+                <span class="text-ivory/70">સાડીની સંખ્યા:</span>
+                <span id="sumQty" class="font-bold text-ivory">1</span>
+              </div>
+            </div>
+
+            <div class="mt-6 pt-5 border-t border-gold/30 flex items-center justify-between">
+              <div>
+                <p class="text-xs text-ivory/65">કુલ અંદાજિત રકમ</p>
+                <p id="sumTotal" class="font-serif text-3xl font-bold text-goldLight">₹60</p>
+              </div>
+              <span class="text-[11px] text-ivory/60 max-w-[140px] text-right">*સાડીના કામ મુજબ ફાઇનલ ભાવ બદલાઈ શકે છે</span>
+            </div>
+
+            <button
+              id="sendWhatsAppOrderBtn"
+              class="mt-6 w-full py-3.5 rounded-full bg-[#25D366] hover:bg-[#1FB858] text-white font-bold text-sm shadow-lg transition-transform hover:scale-[1.02] cursor-pointer flex items-center justify-center gap-2"
+            >
+              <span>💬</span> WhatsApp પર ઓર્ડર મોકલો
+            </button>
+            <a
+              href="tel:8866851613"
+              class="mt-3 w-full py-3 rounded-full border border-gold/50 text-goldLight hover:bg-gold/10 font-bold text-xs flex items-center justify-center gap-2 transition-colors"
+            >
+              <span>📞</span> સીધો કોલ કરો: 8866851613
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         6. અમારા કામની ઝલક (3D POSTER CAROUSEL)
+         ========================================== -->
+    <section id="gallery" class="py-16 sm:py-24 px-5 sm:px-8 max-w-7xl mx-auto reveal-on-scroll">
+      <div class="flex items-end justify-between gap-4 mb-10">
+        <div>
+          <p class="text-xs uppercase tracking-[0.22em] font-bold text-crimson/80 mb-2">
+            Craftsmanship Showcase
+          </p>
+          <h2 class="font-gu text-3xl sm:text-5xl font-extrabold text-teak">
+            અમારા કામની <span class="text-crimson">ઝલક</span>
+          </h2>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="posterPrevBtn" aria-label="Scroll left" class="w-10 h-10 rounded-full border border-crimson/25 bg-white text-crimson hover:bg-crimson hover:text-white flex items-center justify-center transition-all cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" /></svg>
+          </button>
+          <button id="posterNextBtn" aria-label="Scroll right" class="w-10 h-10 rounded-full border border-crimson/25 bg-white text-crimson hover:bg-crimson hover:text-white flex items-center justify-center transition-all cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" /></svg>
+          </button>
+        </div>
+      </div>
+
+      <div id="posterCarousel" class="perspective-scene flex gap-5 overflow-x-auto no-scrollbar snap-x snap-mandatory pb-6 pt-2 scroll-smooth"></div>
+    </section>
+
+    <!-- ==========================================
+         7. સાડી ફિનિશિંગ રેક (3D VIRTUAL RACK)
+         ========================================== -->
+    <section id="rack" class="py-16 sm:py-24 bg-ivoryDark/70 border-t border-crimson/10 px-5 sm:px-8 overflow-hidden reveal-on-scroll">
+      <div class="max-w-7xl mx-auto">
+        <div class="text-center max-w-2xl mx-auto mb-8">
+          <p class="text-xs uppercase tracking-[0.22em] font-bold text-crimson/80 mb-2">
+            Interactive 3D Finishing Rack
+          </p>
+          <h2 class="font-gu text-3xl sm:text-5xl font-extrabold text-teak">
+            સાડી ફિનિશિંગ <span class="text-crimson">રેક</span>
+          </h2>
+          <p class="mt-2 text-stone-600 text-sm sm:text-base">
+            કોઈપણ સાડી પર માઉસ લઈ જાઓ અથવા ટેપ કરો અને 3D ફોકસમાં ફિનિશિંગની વિગત જુઓ.
+          </p>
+        </div>
+
+        <div id="railFilters" class="flex flex-wrap justify-center gap-2 mb-12">
+          <button data-filter="All" class="rail-filter-btn px-4 py-2 rounded-full text-xs font-bold bg-crimson text-white shadow-sm cursor-pointer">બધી સેવાઓ</button>
+          <button data-filter="ફોલ" class="rail-filter-btn px-4 py-2 rounded-full text-xs font-bold bg-white text-stone-700 border border-crimson/15 hover:border-crimson cursor-pointer">ફોલ</button>
+          <button data-filter="પીકો/ઇન્ટરલૉક" class="rail-filter-btn px-4 py-2 rounded-full text-xs font-bold bg-white text-stone-700 border border-crimson/15 hover:border-crimson cursor-pointer">પીકો/ઇન્ટરલૉક</button>
+          <button data-filter="રોલ પોલિશ" class="rail-filter-btn px-4 py-2 rounded-full text-xs font-bold bg-white text-stone-700 border border-crimson/15 hover:border-crimson cursor-pointer">રોલ પોલિશ</button>
+        </div>
+
+        <div class="relative pt-6 pb-16 rack-stage">
+          <div class="h-4 w-full rounded-full bg-gradient-to-b from-[#F4DF9B] via-[#C99B2E] to-[#7A590E] shadow-xl relative z-10 flex items-center justify-between px-3">
+            <span class="w-4 h-4 rounded-full bg-[#694A08] border border-goldLight"></span>
+            <span class="w-4 h-4 rounded-full bg-[#694A08] border border-goldLight"></span>
+          </div>
+
+          <div id="railContainer" class="rack-container grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-5 sm:gap-6 px-2 sm:px-6 -mt-1 relative z-20 min-h-[290px]"></div>
+
+          <div id="railFloatingCard" class="hidden max-w-md mx-auto mt-10 bg-white rounded-2xl p-5 border border-crimson/15 shadow-2xl items-center justify-between gap-4">
+            <div class="flex items-center gap-3.5">
+              <img id="floatThumb" src="" alt="" onerror="this.style.display='none'" class="w-12 h-14 object-cover rounded-lg border border-crimson/15 bg-ivory" />
+              <div>
+                <span id="floatCat" class="text-[11px] font-bold text-crimson"></span>
+                <h4 id="floatName" class="font-gu text-base font-bold text-teak"></h4>
+                <p id="floatPrice" class="text-sm font-bold text-crimson"></p>
+              </div>
+            </div>
+            <a id="floatBookBtn" href="#estimator" class="px-4 py-2 rounded-full bg-crimson hover:bg-crimsonDark text-white text-xs font-bold shadow-sm whitespace-nowrap">
+              બુક કરો
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==========================================
+       8. CONTACT & FOOTER
+       ========================================== -->
+  <footer class="bg-teak text-ivory/85 py-16 px-5 sm:px-8 border-t border-gold/35">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-10 items-start">
+      <div>
+        <h3 class="font-gu text-2xl font-extrabold text-goldLight">જય સોમનાથ સાડી ઇન્ટરલૉકિંગ અને ફોલ</h3>
+        <p class="mt-3 text-sm text-ivory/70 leading-relaxed">
+          તમારી દરેક સાડીને સુંદર અને મજબૂત ફિનિશિંગ આપવાની અમારી ખાતરી. સમયસર ડિલિવરી અને શ્રેષ્ઠ ક્વોલિટી.
+        </p>
+      </div>
+
+      <div>
+        <h4 class="text-xs uppercase tracking-[0.2em] font-bold text-goldLight mb-3">સંપર્ક & ઓર્ડર</h4>
+        <a href="tel:8866851613" class="inline-block font-serif text-3xl sm:text-4xl font-bold text-white hover:text-goldLight transition-colors tracking-wide">
+          8866851613
+        </a>
+        <div class="mt-4 flex flex-wrap gap-3">
+          <a href="https://wa.me/918866851613" target="_blank" rel="noopener" class="px-5 py-2.5 rounded-full bg-[#25D366] text-white text-xs font-bold hover:bg-[#1FB858] transition-colors">
+            WhatsApp કરો
+          </a>
+          <a href="tel:8866851613" class="px-5 py-2.5 rounded-full border border-gold/55 text-goldLight text-xs font-bold hover:bg-gold/10 transition-colors">
+            કોલ કરો
+          </a>
+        </div>
+      </div>
+
+      <div>
+        <h4 class="text-xs uppercase tracking-[0.2em] font-bold text-goldLight mb-3">દુકાનનો સમય</h4>
+        <p class="text-sm text-ivory/80">સોમવાર – રવિવાર</p>
+        <p class="text-sm text-goldLight font-bold mt-1">સવારે 9:30 થી રાત્રે 8:30 સુધી</p>
+        <p class="text-xs text-ivory/60 mt-3">બલ્ક અને લગ્ન પ્રસંગના બ્રાઇડલ ઓર્ડર માટે ખાસ ડિસ્કાઉન્ટ.</p>
+      </div>
+    </div>
+    <div class="max-w-7xl mx-auto mt-10 pt-6 border-t border-white/10 text-center text-xs text-ivory/50">
+      © 2026 જય સોમનાથ સાડી ઇન્ટરલૉકિંગ અને ફોલ. સર્વ હક્ક સુરક્ષિત.
+    </div>
+  </footer>
+
+  <!-- Quick View Service Modal -->
+  <div id="serviceModal" class="fixed inset-0 z-[98] hidden items-center justify-center bg-black/60 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full overflow-hidden shadow-2xl border border-crimson/15 relative">
+      <button id="closeServiceModal" class="absolute top-4 right-4 z-10 w-8 h-8 rounded-full bg-white/90 text-teak hover:bg-crimson hover:text-white flex items-center justify-center cursor-pointer shadow">✕</button>
+      <div class="h-48 relative bg-crimsonDark">
+        <img id="modalServiceImg" src="" alt="" onerror="this.style.display='none'" class="w-full h-full object-cover object-top" />
+        <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent"></div>
+      </div>
+      <div class="p-6">
+        <span id="modalServiceTag" class="text-[11px] font-bold text-crimson"></span>
+        <h3 id="modalServiceTitle" class="font-gu text-2xl font-extrabold text-teak mt-1"></h3>
+        <p id="modalServiceDesc" class="text-sm text-stone-600 mt-2 leading-relaxed"></p>
+        <div class="mt-5 pt-4 border-t border-crimson/10 flex items-center justify-between gap-3">
+          <span id="modalServicePrice" class="font-serif text-xl font-bold text-crimson"></span>
+          <a id="modalServiceWa" href="https://wa.me/918866851613" target="_blank" rel="noopener" class="px-5 py-2.5 rounded-full bg-[#25D366] text-white text-xs font-bold hover:bg-[#1FB858] transition-colors">
+            WhatsApp બુક કરો
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating WhatsApp Button -->
+  <a
+    href="https://wa.me/918866851613?text=%E0%AA%A8%E0%AA%AE%E0%AA%B8%E0%AB%8D%E0%AA%A4%E0%AB%87%20%E0%AA%9C%E0%AA%AF%20%E0%AA%B8%E0%AB%8B%E0%AA%AE%E0%AA%A8%E0%AA%BE%E0%AA%A5%20%E0%AA%B8%E0%AA%BE%E0%AA%A1%E0%AB%80%2C%20%E0%AA%AE%E0%AA%BE%E0%AA%B0%E0%AB%87%20%E0%AA%B8%E0%AA%BE%E0%AA%A1%E0%AB%80%20%E0%AA%AB%E0%AA%BF%E0%AA%A8%E0%AA%BF%E0%AA%B6%E0%AA%BF%E0%AA%82%E0%AA%97%20%E0%AA%B5%E0%AA%BF%E0%AA%B6%E0%AB%87%20%E0%AA%AA%E0%AB%82%E0%AA%9B%E0%AA%B5%E0%AB%81%E0%AA%82%20%E0%AA%9B%E0%AB%87."
+    target="_blank"
+    rel="noopener"
+    aria-label="WhatsApp Chat"
+    class="fixed bottom-6 right-6 z-50 flex items-center gap-2 px-4 py-3 rounded-full bg-[#25D366] hover:bg-[#1FB858] text-white font-bold text-sm shadow-2xl hover:scale-105 transition-transform"
+  >
+    <span class="text-lg leading-none">💬</span>
+    <span class="hidden sm:inline">WhatsApp</span>
+  </a>
+
+  <!-- ==========================================
+       JAVASCRIPT ENGINE
+       ========================================== -->
+  <script>
+    const IMG = {
+      crimson: "https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=800&q=85",
+      emerald: "https://images.unsplash.com/photo-1583391733956-6c78276477e2?auto=format&fit=crop&w=800&q=85",
+      gold: "https://images.unsplash.com/photo-1594463750939-ebb28c3f7f75?auto=format&fit=crop&w=800&q=85",
+      pink: "https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?auto=format&fit=crop&w=800&q=85",
+      weave: "https://images.unsplash.com/photo-1606760227091-3dd870d97f1d?auto=format&fit=crop&w=800&q=85"
+    };
+
+    const servicesData = [
+      { title: "કોટન ફોલ લગાવી આપવું", tag: "બેસ્ટ ક્વોલિટી", price: "₹60 થી શરૂ", desc: "મેચિંગ કલરનો પ્રીમિયમ કોટન ફોલ સુંદર અને સીધી સિલાઈ સાથે લગાવી આપવામાં આવે છે.", bg: "linear-gradient(160deg,#8B1728,#4D0A15)", img: IMG.crimson },
+      { title: "સાડી ઇન્ટરલૉકિંગ / પીકો", tag: "મજબૂત ધાર", price: "₹30 થી શરૂ", desc: "સાડીના કિનારા ન ઉખડે તે માટે ઝીણવટભર્યું ઇન્ટરલૉકિંગ અને મેચિંગ દોરાથી પીકો.", bg: "linear-gradient(160deg,#0E5A52,#062B27)", img: IMG.emerald },
+      { title: "હેન્ડવર્ક અને બનારસી ફિનિશિંગ", tag: "રોયલ કેર", price: "₹120 થી શરૂ", desc: "ભારે બનારસી, કાંજીવરમ અને હેન્ડવર્ક સાડીઓ માટે હાથથી સ્પેશિયલ ફોલ અને ફિનિશિંગ.", bg: "linear-gradient(160deg,#B5850B,#5E4203)", img: IMG.gold },
+      { title: "ટાસેલ્સ / ઝૂમકા", tag: "ટ્રેન્ડી લુક", price: "₹150 થી શરૂ", desc: "સાડીના પલ્લુમાં આકર્ષક મેચિંગ રેશમી ટાસેલ્સ અને મોતીના ઝૂમકા ગૂંથી આપવાની સેવા.", bg: "linear-gradient(160deg,#9A1247,#4D0824)", img: IMG.pink },
+      { title: "પ્રેસિંગ અને રોલ પોલિશ", tag: "શાઇની લુક", price: "₹100 થી શરૂ", desc: "સિલ્ક અને પટોળા સાડીને નવી જેવી ચમક આપવા માટે સ્ટીમ પ્રેસિંગ અને રોલ પોલિશ.", bg: "linear-gradient(160deg,#4A2E5E,#1E1129)", img: IMG.weave },
+      { title: "બલ્ક / બ્રાઇડલ ઓર્ડર", tag: "ખાસ ડિસ્કાઉન્ટ", price: "કસ્ટમ રેટ", desc: "લગ્ન પ્રસંગ, બુટીક કે દુકાનના બલ્ક ઓર્ડર માટે સમયસર ડિલિવરી અને ખાસ ભાવ.", bg: "linear-gradient(160deg,#7A1424,#231410)", img: IMG.crimson }
+    ];
+
+    const sareeTypes = [
+      { id: "cotton", label: "કોટન / ડેઇલી વેર", add: 0 },
+      { id: "silk", label: "પ્યોર સિલ્ક / બનારસી", add: 30 },
+      { id: "bridal", label: "હેવી બ્રાઇડલ / વર્ક", add: 60 }
+    ];
+
+    const estimatorServices = [
+      { id: "fall", label: "કોટન ફોલ લગાવી આપવું", price: 60, checked: true },
+      { id: "pico", label: "સાડી ઇન્ટરલૉકિંગ / પીકો", price: 30, checked: true },
+      { id: "tassel", label: "ટાસેલ્સ / ઝૂમકા", price: 150, checked: false },
+      { id: "polish", label: "પ્રેસિંગ અને રોલ પોલિશ", price: 100, checked: false }
+    ];
+
+    const postersData = [
+      { name: "PERFECT FALL", sub: "મેચિંગ કોટન ફોલ", bg: "#7A1424", img: IMG.crimson },
+      { name: "NEAT PICO", sub: "ઝીણવટભર્યું ઇન્ટરલૉક", bg: "#0E5A52", img: IMG.emerald },
+      { name: "SILK CARE", sub: "બનારસી ફિનિશિંગ", bg: "#B5850B", img: IMG.gold },
+      { name: "TASSELS", sub: "કસ્ટમ પલ્લુ ઝૂમકા", bg: "#9A1247", img: IMG.pink },
+      { name: "ROLL POLISH", sub: "નવી જેવી ચમક", bg: "#3B1E4A", img: IMG.weave }
+    ];
+
+    const rackItems = [
+      { id: "rk1", name: "કોટન મેચિંગ ફોલ", cat: "ફોલ", price: "₹60", color: "#8B1728", accent: "#E3B23C", img: IMG.crimson },
+      { id: "rk2", name: "સિલ્ક સાડી ઇન્ટરલૉક", cat: "પીકો/ઇન્ટરલૉક", price: "₹40", color: "#0D5C54", accent: "#D4AF37", img: IMG.emerald },
+      { id: "rk3", name: "બનારસી હેન્ડ ફોલ", cat: "ફોલ", price: "₹120", color: "#B5850B", accent: "#4D0A15", img: IMG.gold },
+      { id: "rk4", name: "બારીક પીકો ફિનિશિંગ", cat: "પીકો/ઇન્ટરલૉક", price: "₹30", color: "#9A1247", accent: "#F0D78C", img: IMG.pink },
+      { id: "rk5", name: "સ્ટીમ રોલ પોલિશ", cat: "રોલ પોલિશ", price: "₹100", color: "#4A2E5E", accent: "#E5C158", img: IMG.weave },
+      { id: "rk6", name: "બ્રાઇડલ પોલિશ & ફોલ", cat: "રોલ પોલિશ", price: "₹180", color: "#7A1424", accent: "#D4AF37", img: IMG.crimson }
+    ];
+
+    // 1. 3D CURTAIN
+    const curtainStage = document.getElementById("curtainStage");
+    document.getElementById("openCurtainBtn").addEventListener("click", () => curtainStage.classList.add("opened"));
+    document.getElementById("replayCurtainBtn").addEventListener("click", () => curtainStage.classList.remove("opened"));
+
+    // 2. HERO 3D PARALLAX
+    const heroSection = document.getElementById("home");
+    const heroBgLayer = document.getElementById("heroBgLayer");
+    const heroCardsLayer = document.getElementById("heroCardsLayer");
+    heroSection.addEventListener("mousemove", (e) => {
+      const r = heroSection.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - 0.5;
+      const y = (e.clientY - r.top) / r.height - 0.5;
+      heroBgLayer.style.transform = `translate3d(${x * -22}px, ${y * -16}px, 0) scale(1.04)`;
+      heroCardsLayer.style.transform = `translate3d(${x * 16}px, ${y * 12}px, 0) rotateY(${x * 6}deg) rotateX(${y * -5}deg)`;
+    });
+    heroSection.addEventListener("mouseleave", () => {
+      heroBgLayer.style.transform = `translate3d(0,0,0) scale(1)`;
+      heroCardsLayer.style.transform = `translate3d(0,0,0) rotateY(0) rotateX(0)`;
+    });
+
+    // 3. 3D TILT CARDS
+    const bind3DTilt = (selector) => {
+      document.querySelectorAll(selector).forEach((card) => {
+        card.addEventListener("mousemove", (e) => {
+          const r = card.getBoundingClientRect();
+          const x = (e.clientX - r.left) / r.width - 0.5;
+          const y = (e.clientY - r.top) / r.height - 0.5;
+          card.style.transform = `rotateY(${x * 16}deg) rotateX(${y * -16}deg) translateZ(10px)`;
+        });
+        card.addEventListener("mouseleave", () => {
+          card.style.transform = `rotateY(0deg) rotateX(0deg) translateZ(0px)`;
+        });
+      });
+    };
+
+    // 4. RENDER 6 SERVICE CARDS + MODAL
+    document.getElementById("servicesGrid").innerHTML = servicesData
+      .map(
+        (s, idx) => `
+      <div class="tilt-card arch-card bg-white border border-gold/45 shadow-md cursor-pointer group" onclick="openServiceModal(${idx})">
+        <div class="h-44 sm:h-48 relative overflow-hidden" style="background:${s.bg};">
+          <img src="${s.img}" alt="${s.title}" onerror="this.style.display='none'" class="w-full h-full object-cover object-top group-hover:scale-110 transition-transform duration-700" />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent"></div>
+          <div class="absolute bottom-3 left-3 right-3 text-ivory tilt-card-inner">
+            <span class="text-[10px] text-goldLight font-bold">${s.tag}</span>
+          </div>
+        </div>
+        <div class="p-3.5 text-center bg-white">
+          <h3 class="font-gu text-sm font-bold text-teak leading-snug">${s.title}</h3>
+          <p class="text-xs text-crimson font-bold mt-1">${s.price}</p>
+        </div>
+      </div>`
+      )
+      .join("");
+
+    const serviceModal = document.getElementById("serviceModal");
+    window.openServiceModal = (idx) => {
+      const s = servicesData[idx];
+      document.getElementById("modalServiceImg").src = s.img;
+      document.getElementById("modalServiceTag").textContent = s.tag;
+      document.getElementById("modalServiceTitle").textContent = s.title;
+      document.getElementById("modalServiceDesc").textContent = s.desc;
+      document.getElementById("modalServicePrice").textContent = s.price;
+      const msg = encodeURIComponent(`નમસ્તે જય સોમનાથ સાડી, મારે "${s.title}" સેવા માટે પૂછપરછ કરવી છે.`);
+      document.getElementById("modalServiceWa").href = `https://wa.me/918866851613?text=${msg}`;
+      serviceModal.classList.remove("hidden");
+      serviceModal.classList.add("flex");
+    };
+    document.getElementById("closeServiceModal").addEventListener("click", () => {
+      serviceModal.classList.add("hidden");
+      serviceModal.classList.remove("flex");
+    });
+
+    // 5. INTERACTIVE ESTIMATOR & WHATSAPP ORDER
+    let selectedType = sareeTypes[0];
+    let qty = 1;
+
+    const renderEstimator = () => {
+      document.getElementById("sareeTypeGroup").innerHTML = sareeTypes
+        .map(
+          (t) => `
+        <button type="button" onclick="selectSareeType('${t.id}')"
+          class="px-3 py-2.5 rounded-xl text-xs font-bold border transition-all cursor-pointer ${
+            selectedType.id === t.id
+              ? "bg-crimson text-white border-crimson shadow"
+              : "bg-white text-teak border-crimson/20 hover:border-crimson"
+          }">
+          ${t.label} ${t.add > 0 ? `(+₹${t.add})` : ""}
+        </button>`
+        )
+        .join("");
+
+      document.getElementById("serviceCheckGroup").innerHTML = estimatorServices
+        .map(
+          (s) => `
+        <label class="flex items-center justify-between gap-3 bg-white border ${
+          s.checked ? "border-crimson bg-crimson/5" : "border-crimson/15"
+        } rounded-xl px-4 py-3 cursor-pointer transition-all">
+          <div class="flex items-center gap-3">
+            <input type="checkbox" ${s.checked ? "checked" : ""} onchange="toggleEstService('${s.id}')" class="w-4 h-4 accent-[#7A1424]" />
+            <span class="text-sm font-semibold text-teak">${s.label}</span>
+          </div>
+          <span class="text-sm font-bold text-crimson">₹${s.price}</span>
+        </label>`
+        )
+        .join("");
+
+      const activeServices = estimatorServices.filter((s) => s.checked);
+      const perSaree = activeServices.reduce((sum, s) => sum + s.price, 0) + (activeServices.length > 0 ? selectedType.add : 0);
+      const total = perSaree * qty;
+
+      document.getElementById("qtyDisplay").textContent = qty;
+      document.getElementById("sumSareeType").textContent = selectedType.label;
+      document.getElementById("sumServicesCount").textContent = `${activeServices.length} સેવા`;
+      document.getElementById("sumQty").textContent = qty;
+      document.getElementById("sumTotal").textContent = `₹${total.toLocaleString("en-IN")}`;
+      document.getElementById("sumServicesList").innerHTML =
+        activeServices.length > 0
+          ? activeServices.map((s) => `<div class="flex justify-between"><span>• ${s.label}</span><span>₹${s.price}</span></div>`).join("")
+          : `<div>કૃપા કરીને ઓછામાં ઓછી એક સેવા પસંદ કરો.</div>`;
+    };
+
+    window.selectSareeType = (id) => {
+      selectedType = sareeTypes.find((t) => t.id === id) || sareeTypes[0];
+      renderEstimator();
+    };
+    window.toggleEstService = (id) => {
+      const s = estimatorServices.find((x) => x.id === id);
+      if (s) s.checked = !s.checked;
+      renderEstimator();
+    };
+    document.getElementById("qtyMinus").addEventListener("click", () => {
+      if (qty > 1) { qty--; renderEstimator(); }
+    });
+    document.getElementById("qtyPlus").addEventListener("click", () => {
+      if (qty < 50) { qty++; renderEstimator(); }
+    });
+
+    document.getElementById("sendWhatsAppOrderBtn").addEventListener("click", () => {
+      const activeServices = estimatorServices.filter((s) => s.checked);
+      const perSaree = activeServices.reduce((sum, s) => sum + s.price, 0) + (activeServices.length > 0 ? selectedType.add : 0);
+      const total = perSaree * qty;
+      const serviceText = activeServices.map((s) => s.label).join(", ") || "કોઈ પસંદ નથી";
+      const msg =
+        `નમસ્તે જય સોમનાથ સાડી ઇન્ટરલૉકિંગ અને ફોલ,\n` +
+        `મારે નીચે મુજબ ઓર્ડર બુક કરવો છે:\n` +
+        `• સાડીનો પ્રકાર: ${selectedType.label}\n` +
+        `• સેવાઓ: ${serviceText}\n` +
+        `• સાડીની સંખ્યા: ${qty}\n` +
+        `• અંદાજિત રકમ: ₹${total}`;
+      window.open(`https://wa.me/918866851613?text=${encodeURIComponent(msg)}`, "_blank");
+    });
+
+    // 6. 3D POSTER CAROUSEL
+    const posterCarousel = document.getElementById("posterCarousel");
+    posterCarousel.innerHTML = postersData
+      .map(
+        (p) => `
+      <div class="tilt-card snap-start shrink-0 w-[230px] sm:w-[260px] h-[330px] rounded-3xl shadow-xl relative overflow-hidden group" style="background:${p.bg}">
+        <img src="${p.img}" alt="${p.sub}" onerror="this.style.display='none'" class="w-full h-full object-cover object-top opacity-75 group-hover:scale-105 transition-transform duration-700" />
+        <div class="absolute inset-0" style="background:linear-gradient(180deg,rgba(0,0,0,0.18) 0%,${p.bg}E8 100%);"></div>
+        <div class="absolute inset-0 p-6 flex flex-col justify-between text-ivory tilt-card-inner">
+          <span class="self-start text-[10px] uppercase tracking-[0.2em] font-bold bg-black/35 px-3 py-1 rounded-full">Jay Somnath</span>
+          <div>
+            <h3 class="font-poster text-4xl tracking-wide leading-none text-goldLight drop-shadow">${p.name}</h3>
+            <p class="mt-2 font-gu text-sm font-bold text-ivory">${p.sub}</p>
+          </div>
+        </div>
+      </div>`
+      )
+      .join("");
+    document.getElementById("posterPrevBtn").addEventListener("click", () => posterCarousel.scrollBy({ left: -280, behavior: "smooth" }));
+    document.getElementById("posterNextBtn").addEventListener("click", () => posterCarousel.scrollBy({ left: 280, behavior: "smooth" }));
+
+    // 7. 3D VIRTUAL SAREE FINISHING RACK
+    const railContainer = document.getElementById("railContainer");
+    const railFloatingCard = document.getElementById("railFloatingCard");
+    const renderRail = (filter = "All") => {
+      const items = filter === "All" ? rackItems : rackItems.filter((i) => i.cat === filter);
+      railContainer.classList.remove("has-active");
+      railFloatingCard.classList.add("hidden");
+      railFloatingCard.classList.remove("flex");
+
+      railContainer.innerHTML = items
+        .map(
+          (item) => `
+        <div class="rack-item flex flex-col items-center" data-id="${item.id}" onclick="focusRackItem('${item.id}')" onmouseenter="focusRackItem('${item.id}')">
+          <div class="w-4 h-4 border-t-2 border-l-2 border-[#C99B2E] rounded-tl-full -mb-1 rotate-45"></div>
+          <div class="w-28 h-2.5 rounded-full bg-gradient-to-r from-[#4E2E1A] via-[#8F5936] to-[#4E2E1A] shadow"></div>
+          <div class="rack-fabric w-full h-56 sm:h-60 rounded-b-xl weave-pleats zari-hem shadow-lg relative overflow-hidden" style="background-color:${item.color}; border-bottom-color:${item.accent}">
+            <img src="${item.img}" alt="${item.name}" onerror="this.style.display='none'" class="w-full h-full object-cover object-top opacity-80" />
+            <div class="absolute inset-x-0 bottom-4 text-center px-2">
+              <span class="inline-block bg-black/55 backdrop-blur-xs text-ivory text-[10px] font-bold px-2.5 py-1 rounded-full">${item.name}</span>
+            </div>
+          </div>
+        </div>`
+        )
+        .join("");
+    };
+
+    window.focusRackItem = (id) => {
+      const item = rackItems.find((i) => i.id === id);
+      if (!item) return;
+      railContainer.classList.add("has-active");
+      document.querySelectorAll(".rack-item").forEach((el) => el.classList.toggle("active-rack", el.dataset.id === id));
+      document.getElementById("floatThumb").src = item.img;
+      document.getElementById("floatCat").textContent = item.cat;
+      document.getElementById("floatName").textContent = item.name;
+      document.getElementById("floatPrice").textContent = item.price;
+      railFloatingCard.classList.remove("hidden");
+      railFloatingCard.classList.add("flex");
+    };
+
+    document.querySelectorAll(".rail-filter-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".rail-filter-btn").forEach((b) => {
+          b.className = "rail-filter-btn px-4 py-2 rounded-full text-xs font-bold bg-white text-stone-700 border border-crimson/15 hover:border-crimson cursor-pointer";
+        });
+        btn.className = "rail-filter-btn px-4 py-2 rounded-full text-xs font-bold bg-crimson text-white shadow-sm cursor-pointer";
+        renderRail(btn.dataset.filter);
+      });
+    });
+
+    railContainer.addEventListener("mouseleave", () => {
+      railContainer.classList.remove("has-active");
+      document.querySelectorAll(".rack-item").forEach((el) => el.classList.remove("active-rack"));
+    });
+
+    // 8. SCROLL REVEAL & NAV PILLS
+    const observer = new IntersectionObserver(
+      (entries) => entries.forEach((e) => e.isIntersecting && e.target.classList.add("is-visible")),
+      { threshold: 0.12 }
+    );
+    document.querySelectorAll(".reveal-on-scroll").forEach((el) => observer.observe(el));
+
+    document.querySelectorAll(".nav-pill").forEach((pill) => {
+      pill.addEventListener("click", () => {
+        document.querySelectorAll(".nav-pill").forEach((p) => {
+          p.className = "nav-pill px-4 py-1.5 rounded-full text-xs font-bold transition-all text-stone-700 hover:text-crimson hover:bg-ivory";
+        });
+        pill.className = "nav-pill px-4 py-1.5 rounded-full text-xs font-bold transition-all bg-crimson text-white shadow-sm";
+      });
+    });
+
+    renderEstimator();
+    renderRail("All");
+    bind3DTilt(".tilt-card");
+  </script>
+</body>
+</html>
